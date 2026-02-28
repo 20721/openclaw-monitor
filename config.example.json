@@ -1,0 +1,11 @@
+{
+  "gateway_host": "192.168.1.100",
+  "gateway_port": 19000,
+  "web_port": 8080,
+  "backup_dir": "/etc/openclaw-monitor/backup",
+  "auto_backup": true,
+  "backup_time": "03:00",
+  "check_interval": 60,
+  "auto_restart": true,
+  "max_restart_attempts": 3
+}

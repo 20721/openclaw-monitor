@@ -1,0 +1,34 @@
+#!/bin/sh /etc/rc.common
+# OpenClaw Monitor - OpenWrt 服务脚本
+# /etc/init.d/openclaw-monitor
+
+START=95
+STOP=10
+
+USE_PROCD=1
+PROG="/usr/bin/openclaw-monitor"
+PIDFILE="/var/run/openclaw-monitor.pid"
+
+start_service() {
+    procd_open_instance
+    procd_set_param command $PROG
+    procd_set_param respawn
+    procd_set_param respawn_threshold 300
+    procd_set_param stdout 1
+    procd_set_param stderr 1
+    procd_set_param pidfile $PIDFILE
+    procd_close_instance
+}
+
+stop_service() {
+    killall openclaw-monitor 2>/dev/null
+    rm -f $PIDFILE
+}
+
+reload_service() {
+    restart_service
+}
+
+running() {
+    [ -f $PIDFILE ] && kill -0 $(cat $PIDFILE) 2>/dev/null
+}
